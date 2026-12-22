@@ -1,21 +1,152 @@
-const container = document.getElementById("lista-certificados");
+(function () {
+  const container = document.getElementById("lista-certificados");
+  const counter = document.getElementById("certificados-contador");
+  const tabs = Array.from(document.querySelectorAll('.segmented-tab[role="tab"]'));
 
-certificados.forEach(cert => {
-  const div = document.createElement("div");
-  div.className = "bg-white rounded-lg shadow p-6 border-l-4 border-black";
+  if (!container || typeof certificados === "undefined") return;
 
-  div.innerHTML = `
-    <h2 class="font-bold text-lg break-words">${cert.titulo}</h2>
-    <p class="text-sm text-gray-600">${cert.detalhes}</p>
-    <div class="mt-4 flex items-center gap-3">
-      <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 bg-emerald-100 px-3 py-1 rounded-full">
-        ✅ Curso validado
-      </span>
-      <button onclick="abrirCertificado('${cert.link}')" class="text-sm text-primary font-medium hover:underline">
-        📄 Visualizar Curso
-      </button>
-    </div>
-  `;
+  function classificarCertificado(cert) {
+    const texto = `${cert.titulo} ${cert.detalhes}`.toLowerCase();
 
-  container.appendChild(div);
-});
+    if (
+      texto.includes("artificial intelligence") ||
+      texto.includes("inteligência artificial") ||
+      texto.includes("banco de dados") ||
+      texto.includes("data analysis") ||
+      texto.includes("estrutura de dados")
+    ) {
+      return "ia-dados";
+    }
+
+    if (
+      texto.includes("scrum") ||
+      texto.includes("agilidade") ||
+      texto.includes("liderança") ||
+      texto.includes("comunicação")
+    ) {
+      return "agilidade";
+    }
+
+    return "programacao";
+  }
+
+  function criarIconeSeta() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("width", "16");
+    svg.setAttribute("height", "16");
+    svg.setAttribute("viewBox", "0 0 24 24");
+    svg.setAttribute("fill", "none");
+    svg.setAttribute("stroke", "currentColor");
+    svg.setAttribute("stroke-width", "2");
+    svg.setAttribute("stroke-linecap", "round");
+    svg.setAttribute("stroke-linejoin", "round");
+    svg.setAttribute("aria-hidden", "true");
+
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", "5");
+    line.setAttribute("y1", "12");
+    line.setAttribute("x2", "19");
+    line.setAttribute("y2", "12");
+
+    const polyline = document.createElementNS("http://www.w3.org/2000/svg", "polyline");
+    polyline.setAttribute("points", "12 5 19 12 12 19");
+
+    svg.appendChild(line);
+    svg.appendChild(polyline);
+    return svg;
+  }
+
+  const staggerValues = ["", "stagger-1", "stagger-2"];
+
+  function renderizar(filtro, shouldObserve) {
+    const filtrados =
+      filtro === "todos"
+        ? certificados
+        : certificados.filter((cert) => classificarCertificado(cert) === filtro);
+
+    container.innerHTML = "";
+    const fragment = document.createDocumentFragment();
+
+    filtrados.forEach((cert, index) => {
+      const article = document.createElement("article");
+      article.className = "archive-item";
+      article.setAttribute("data-reveal", staggerValues[index % staggerValues.length]);
+
+      const content = document.createElement("div");
+      content.className = "archive-content";
+
+      const title = document.createElement("h2");
+      title.className = "item-title";
+      title.textContent = cert.titulo;
+
+      const meta = document.createElement("p");
+      meta.className = "archive-meta";
+      meta.textContent = `${cert.detalhes} · Curso validado`;
+
+      content.appendChild(title);
+      content.appendChild(meta);
+
+      const action = document.createElement("button");
+      action.type = "button";
+      action.className = "archive-action";
+      action.textContent = "Visualizar certificado";
+      action.appendChild(criarIconeSeta());
+      action.addEventListener("click", () => {
+        if (typeof abrirCertificado === "function") {
+          abrirCertificado(cert.link);
+        }
+      });
+
+      article.appendChild(content);
+      article.appendChild(action);
+      fragment.appendChild(article);
+    });
+
+    container.appendChild(fragment);
+
+    if (counter) {
+      const total = filtrados.length;
+      counter.textContent =
+        total === 1 ? "1 certificado" : `${total} certificados`;
+    }
+
+    if (shouldObserve && typeof window.observeReveals === "function") {
+      window.observeReveals();
+    }
+  }
+
+  function ativarAba(tab) {
+    const filtro = tab.dataset.filter || "todos";
+    tabs.forEach((t) => {
+      t.setAttribute("aria-selected", String(t === tab));
+    });
+    renderizar(filtro, true);
+  }
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => {
+      ativarAba(tab);
+    });
+
+    tab.addEventListener("keydown", (event) => {
+      if (event.key !== "ArrowRight" && event.key !== "ArrowLeft" && event.key !== "Home" && event.key !== "End") {
+        return;
+      }
+
+      event.preventDefault();
+      let nextIndex = index;
+      if (event.key === "ArrowRight") nextIndex = (index + 1) % tabs.length;
+      if (event.key === "ArrowLeft") nextIndex = (index - 1 + tabs.length) % tabs.length;
+      if (event.key === "Home") nextIndex = 0;
+      if (event.key === "End") nextIndex = tabs.length - 1;
+
+      const nextTab = tabs[nextIndex];
+      if (nextTab) {
+        nextTab.focus();
+        ativarAba(nextTab);
+      }
+    });
+  });
+
+  renderizar("todos", document.readyState !== "loading");
+})();

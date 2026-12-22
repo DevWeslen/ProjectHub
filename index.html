@@ -3,339 +3,549 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ProjectHub | Weslen Rian</title>
+  <title>Weslen Rian Pedro da Silva | Engenharia de Software, Dados e IA</title>
+  <meta name="description" content="Portfólio de Weslen Rian Pedro da Silva. Engenharia de Software, Engenharia de Dados, Inteligência Artificial aplicada, docência e pesquisa científica.">
 
-  <!-- FAVICON -->
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
   <link rel="icon" type="image/png" href="assets/favicon.png">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
+  <meta property="og:title" content="Weslen Rian Pedro da Silva | Engenharia de Software, Dados e IA">
+  <meta property="og:description" content="Portfólio de Weslen Rian Pedro da Silva. Engenharia de Software, Engenharia de Dados, Inteligência Artificial aplicada, docência e pesquisa científica.">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:image" content="assets/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Weslen Rian Pedro da Silva | Engenharia de Software, Dados e IA">
 
-  <!-- Devicon -->
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/devicons/devicon@latest/devicon.min.css">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Weslen Rian Pedro da Silva | Engenharia de Software, Dados e IA">
+  <meta name="twitter:description" content="Portfólio de Weslen Rian Pedro da Silva. Engenharia de Software, Engenharia de Dados, Inteligência Artificial aplicada, docência e pesquisa científica.">
+  <meta name="twitter:image" content="assets/og-image.png">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            primary: '#2563eb',
-            primaryDark: '#1e40af',
-            secondary: '#0f172a',
-            background: '#f1f5f9'
-          }
-        }
-      }
-    }
-  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="css/styles.css">
 </head>
 
-<body class="bg-background text-gray-800">
+<body>
 
-<!-- HEADER -->
-<header class="bg-black text-white shadow-lg">
-  <div class="max-w-7xl mx-auto p-6 flex flex-col lg:flex-row gap-6 lg:items-center lg:justify-between">
+  <div class="scroll-progress" aria-hidden="true">
+    <div class="scroll-progress-bar"></div>
+  </div>
 
-    <!-- ESQUERDA -->
-    <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4">
+  <header id="siteHeader" class="site-header site-header--hero">
+    <div class="container header-inner">
+      <a href="#inicio" class="brand-wordmark" data-scroll-top aria-label="Weslen Rian, voltar ao início">
+        <svg class="brand-monogram" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect x="1.5" y="1.5" width="29" height="29" rx="7" stroke="currentColor" stroke-opacity="0.28" stroke-width="1.5"/>
+          <path d="M6.2 10.5L8.6 21.5L11.5 14L14.4 21.5L16.8 10.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M19.6 21.5V10.5H23.1C24.9 10.5 25.9 11.6 25.9 13.3C25.9 15 24.9 16.1 23.1 16.1H19.6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M22.8 16.1L26 21.5" stroke="var(--brand-accent, #34d399)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        <span>Weslen Rian</span>
+      </a>
 
-      <img
-        src="assets/foto_perfil.jpeg"
-        alt="Foto de Weslen Rian Pedro da Silva"
-        class="w-24 h-24 rounded-full object-cover border-4 border-white shadow-md"
-      />
+      <button
+        id="navToggle"
+        class="nav-toggle"
+        type="button"
+        aria-label="Abrir menu de navegação"
+        aria-expanded="false"
+        aria-controls="siteNav"
+      >
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="4" y1="7" x2="20" y2="7"></line>
+          <line x1="4" y1="12" x2="20" y2="12"></line>
+          <line x1="4" y1="17" x2="20" y2="17"></line>
+        </svg>
+      </button>
 
-      <div class="text-center sm:text-left">
-        <h1 class="text-xl sm:text-2xl md:text-3xl font-bold">
-          Weslen Rian Pedro da Silva
-        </h1>
+      <nav id="siteNav" class="site-nav" aria-label="Navegação principal">
+        <a href="#sobre" class="nav-link">Sobre</a>
+        <a href="#atuacao" class="nav-link">Atuação</a>
+        <a href="#projetos" class="nav-link">Projetos</a>
+        <a href="#academico" class="nav-link">Acadêmico</a>
+        <a href="#contato" class="nav-link">Contato</a>
+      </nav>
+    </div>
+  </header>
 
-        <p class="text-xs sm:text-sm text-gray-300 mt-1">
-          Engenharia de Software • Análise de Dados • Docência • Pesquisa
-        </p>
+  <main>
 
-        <div class="flex flex-wrap justify-center sm:justify-start gap-2 mt-3">
-          <a href="assets/Weslen.curriculo.pdf" target="_blank"
-             class="bg-white text-black px-3 py-1 rounded text-xs font-medium hover:bg-gray-200">
-            📄 Currículo PDF
+    <!-- HERO -->
+    <section id="inicio" class="hero" aria-label="Apresentação">
+      <div class="container hero-stage">
+        <div class="hero-title-wrap">
+          <h1 class="hero-title">Weslen Rian</h1>
+        </div>
+
+        <div class="hero-copy-block">
+          <p class="hero-summary">
+            Engenheiro de Software, Especialista em Dados e IA, e Mestrando em Ciência da Computação na UTFPR. Sistemas em produção da operação à diretoria.
+          </p>
+
+          <a href="#projetos" class="btn-primary btn-primary--light">
+            Explorar projetos
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+
+        <div class="hero-portrait-frame">
+          <div class="hero-portrait-mask">
+            <img
+              src="assets/foto_perfil_studio.png"
+              alt="Retrato de Weslen Rian Pedro da Silva"
+              class="hero-portrait"
+              width="430"
+              height="538"
+              fetchpriority="high"
+            >
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SOBRE -->
+    <section id="sobre" class="section">
+      <div class="container about-grid">
+        <div data-reveal>
+          <h2 class="section-heading">Sobre mim</h2>
+          <div class="prose">
+            <p>
+              Sou Weslen Rian Pedro da Silva, graduado em Engenharia de Software e Análise e Desenvolvimento de Sistemas pela UniCesumar, pós-graduado em Inteligência Artificial, Data Science e Big Data, e mestrando em Ciência da Computação na UTFPR com foco em IA.
+            </p>
+            <p>
+              Atuo na interseção entre Engenharia de Software, Engenharia de Dados e IA aplicada. Na Princesa dos Campos, lidero e mantenho 10 sistemas corporativos em produção utilizados da operação logística à diretoria, além de arquitetar pipelines analíticos e fluxos automatizados com IA generativa.
+            </p>
+            <p>
+              Também trago experiência em docência no curso técnico de Desenvolvimento de Sistemas pelo Núcleo Regional de Educação de Ponta Grossa e em pesquisa científica voltada a redes neurais, visão computacional e análise preditiva.
+            </p>
+          </div>
+
+          <div class="about-actions">
+            <a href="assets/Weslen.curriculo.pdf" target="_blank" rel="noopener noreferrer" class="btn-primary btn-primary--download">
+              Baixar currículo em PDF
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <ul class="trajectory-list" aria-label="Trajetória resumida" data-reveal="stagger-1">
+          <li class="trajectory-item">
+            <span class="trajectory-label">Formação atual</span>
+            <span class="trajectory-value">Mestrado em Ciência da Computação</span>
+            <span class="trajectory-detail tabular-nums">UTFPR, Ponta Grossa (2026 a 2027)</span>
+          </li>
+          <li class="trajectory-item">
+            <span class="trajectory-label">Atuação principal</span>
+            <span class="trajectory-value">Desenvolvedor Full Stack</span>
+            <span class="trajectory-detail">Princesa dos Campos, liderança técnica e 10 sistemas em produção</span>
+          </li>
+          <li class="trajectory-item">
+            <span class="trajectory-label">Experiência anterior</span>
+            <span class="trajectory-value">Analista de Dados e Professor de TI</span>
+            <span class="trajectory-detail">Schoeler Agro e Núcleo Regional de Educação de Ponta Grossa</span>
+          </li>
+          <li class="trajectory-item">
+            <span class="trajectory-label">Comunidade técnica</span>
+            <span class="trajectory-value">Membro Dirigente de Engenharia de Software</span>
+            <span class="trajectory-detail">CREA-JR, organização de palestras e workshops técnicos</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ATUAÇÃO TÉCNICA E SOLUÇÕES -->
+    <section id="atuacao" class="section section--alt">
+      <div class="container">
+        <h2 class="section-heading" data-reveal>Atuação técnica e soluções</h2>
+
+        <div class="expertise-layout" data-reveal="stagger-1">
+          <div class="expertise-tablist" role="tablist" aria-label="Áreas de atuação técnica">
+            <button
+              class="expertise-tab"
+              type="button"
+              role="tab"
+              id="tab-ia"
+              aria-selected="true"
+              aria-controls="panel-ia"
+            >
+              <span>Inteligência Artificial Aplicada</span>
+              <span class="expertise-tab-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="expertise-tab"
+              type="button"
+              role="tab"
+              id="tab-dados"
+              aria-selected="false"
+              aria-controls="panel-dados"
+            >
+              <span>Engenharia de Dados e Automação</span>
+              <span class="expertise-tab-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="expertise-tab"
+              type="button"
+              role="tab"
+              id="tab-bi"
+              aria-selected="false"
+              aria-controls="panel-bi"
+            >
+              <span>Business Intelligence e Analytics</span>
+              <span class="expertise-tab-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="expertise-tab"
+              type="button"
+              role="tab"
+              id="tab-fullstack"
+              aria-selected="false"
+              aria-controls="panel-fullstack"
+            >
+              <span>Arquitetura e Sistemas Full Stack</span>
+              <span class="expertise-tab-indicator" aria-hidden="true"></span>
+            </button>
+
+            <button
+              class="expertise-tab"
+              type="button"
+              role="tab"
+              id="tab-pesquisa"
+              aria-selected="false"
+              aria-controls="panel-pesquisa"
+            >
+              <span>Pesquisa, Inovação e Docência</span>
+              <span class="expertise-tab-indicator" aria-hidden="true"></span>
+            </button>
+          </div>
+
+          <div>
+            <div class="expertise-panel" role="tabpanel" id="panel-ia" aria-labelledby="tab-ia">
+              <h3 class="expertise-panel-title">Decisões rápidas com IA generativa em produção</h3>
+              <ul class="expertise-bullets">
+                <li>Fluxos automatizados com OpenAI API e n8n para curadoria diária e envio de relatórios executivos.</li>
+                <li>Pré-análise logística e identificação de padrões operacionais diretamente a partir de dados corporativos.</li>
+                <li>Pipelines inteligentes para enriquecimento de dados, agentes de IA e análise preditiva.</li>
+              </ul>
+              <p class="expertise-stack-line">
+                <strong>Tecnologias principais:</strong> OpenAI API · LLMs · Agentes de IA · n8n · Python · Node.js
+              </p>
+            </div>
+
+            <div class="expertise-panel" role="tabpanel" id="panel-dados" aria-labelledby="tab-dados" hidden>
+              <h3 class="expertise-panel-title">Pipelines confiáveis para dados em alta escala</h3>
+              <ul class="expertise-bullets">
+                <li>Desenvolvimento de pipelines ETL e ELT para dados logísticos, telemetria e bases industriais.</li>
+                <li>Automação de processos recorrentes com Power Automate, n8n e scripts em Python.</li>
+                <li>Integração de PostgreSQL, SQL Server, Progress/OpenEdge, MySQL e APIs em arquiteturas centralizadas.</li>
+              </ul>
+              <p class="expertise-stack-line">
+                <strong>Tecnologias principais:</strong> Python · PostgreSQL · SQL Server · Progress/OpenEdge · Power Automate · AWS
+              </p>
+            </div>
+
+            <div class="expertise-panel" role="tabpanel" id="panel-bi" aria-labelledby="tab-bi" hidden>
+              <h3 class="expertise-panel-title">Indicadores executivos com leitura imediata</h3>
+              <ul class="expertise-bullets">
+                <li>Dashboards executivos em tempo real para KPIs logísticos, produtividade agrícola e controle de risco.</li>
+                <li>Consultas SQL avançadas com CTEs e modelagem analítica para bases com milhões de registros.</li>
+                <li>Migração e otimização de Dataflows reduzindo atualizações de horas para minutos.</li>
+              </ul>
+              <p class="expertise-stack-line">
+                <strong>Tecnologias principais:</strong> Power BI · Power Query · Dataflows · SQL Avançado · Data Warehouse
+              </p>
+            </div>
+
+            <div class="expertise-panel" role="tabpanel" id="panel-fullstack" aria-labelledby="tab-fullstack" hidden>
+              <h3 class="expertise-panel-title">Sistemas corporativos sustentados em produção</h3>
+              <ul class="expertise-bullets">
+                <li>Aplicações full stack escaláveis com Next.js, React, TypeScript, tRPC e Prisma ORM.</li>
+                <li>Soluções de rastreabilidade, geolocalização, controle operacional e auditoria com controle de acesso.</li>
+                <li>Levantamento de requisitos, modelagem UML e DER, documentação técnica e operação com Docker e PM2.</li>
+              </ul>
+              <p class="expertise-stack-line">
+                <strong>Tecnologias principais:</strong> TypeScript · Next.js · React · tRPC · Prisma ORM · Docker · PM2
+              </p>
+            </div>
+
+            <div class="expertise-panel" role="tabpanel" id="panel-pesquisa" aria-labelledby="tab-pesquisa" hidden>
+              <h3 class="expertise-panel-title">Rigor científico aplicado a problemas reais</h3>
+              <ul class="expertise-bullets">
+                <li>Pesquisas em redes neurais artificiais, visão computacional e análise preditiva aplicadas à indústria e agricultura.</li>
+                <li>Autoria de artigos científicos publicados em eventos nacionais e internacionais.</li>
+                <li>Docência em Análise de Sistemas, Banco de Dados e Desenvolvimento Mobile com metodologias ativas.</li>
+              </ul>
+              <p class="expertise-stack-line">
+                <strong>Frentes de pesquisa:</strong> Redes Neurais · Visão Computacional · IA na Educação · AgroTech
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETOS ESTRATÉGICOS (CARROSSEL ARQUITETURAL) -->
+    <section id="projetos" class="section">
+      <div class="container">
+        <div class="section-bar" data-reveal>
+          <h2 class="section-heading">Projetos estratégicos</h2>
+
+          <div class="segmented-control" role="tablist" aria-label="Filtrar projetos por área">
+            <button class="segmented-tab" type="button" role="tab" data-filter="todos" aria-selected="true">
+              Todos
+            </button>
+            <button class="segmented-tab" type="button" role="tab" data-filter="ia-dados" aria-selected="false">
+              IA e Dados
+            </button>
+            <button class="segmented-tab" type="button" role="tab" data-filter="fullstack" aria-selected="false">
+              Full Stack e Operações
+            </button>
+            <button class="segmented-tab" type="button" role="tab" data-filter="bi-cloud" aria-selected="false">
+              BI e Cloud
+            </button>
+          </div>
+        </div>
+
+        <div
+          id="projetosCarousel"
+          class="projects-carousel"
+          role="region"
+          aria-roledescription="carrossel"
+          aria-label="Carrossel de projetos estratégicos"
+          tabindex="0"
+          data-reveal="stagger-1"
+        >
+          <div id="lista-projetos" class="projects-carousel-track" aria-live="polite">
+            <!-- Renderizado via js/render.js -->
+          </div>
+
+          <div class="carousel-controls">
+            <div class="carousel-status">
+              <span id="carouselCounter" class="carousel-counter tabular-nums">1 de 8</span>
+              <div id="carouselDots" class="carousel-dots" aria-label="Navegação por slide"></div>
+            </div>
+
+            <div class="carousel-nav">
+              <button
+                id="carouselPrev"
+                type="button"
+                class="carousel-btn carousel-btn--prev"
+                aria-label="Projeto anterior"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="19" y1="12" x2="5" y2="12"></line>
+                  <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+              </button>
+
+              <button
+                id="carouselNext"
+                type="button"
+                class="carousel-btn carousel-btn--next"
+                aria-label="Próximo projeto"
+              >
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <line x1="5" y1="12" x2="19" y2="12"></line>
+                  <polyline points="12 5 19 12 12 19"></polyline>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUÇÃO ACADÊMICA -->
+    <section id="academico" class="section section--alt">
+      <div class="container">
+        <h2 class="section-heading" data-reveal>Formação e produção acadêmica</h2>
+
+        <div class="archive-list" data-reveal="stagger-1">
+          <a href="diplomas.html" class="archive-item">
+            <div class="archive-content">
+              <h3 class="item-title">Diplomas e titulações</h3>
+              <p class="archive-desc">
+                Mestrado em andamento na UTFPR, graduação em Engenharia de Software, tecnólogo em ADS e dois MBAs validados.
+              </p>
+            </div>
+            <span class="archive-action">
+              Ver diplomas
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </a>
 
-          <a href="https://www.linkedin.com/in/weslen-rian-pedro-da-silva-467098226" target="_blank"
-             class="bg-primaryDark px-3 py-1 rounded text-xs hover:bg-blue-900">
-            🔗 LinkedIn
+          <a href="certificados.html" class="archive-item">
+            <div class="archive-content">
+              <h3 class="item-title">Certificados e especializações</h3>
+              <p class="archive-desc">
+                Acervo de cursos técnicos, congressos, palestras e capacitações contínuas em software, dados e inovação.
+              </p>
+            </div>
+            <span class="archive-action">
+              Ver certificados
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </a>
 
-          <a href="https://lattes.cnpq.br/8011084424490748" target="_blank"
-             class="bg-primary px-3 py-1 rounded text-xs hover:bg-blue-700">
-            🎓 Lattes
+          <a href="artigos.html" class="archive-item">
+            <div class="archive-content">
+              <h3 class="item-title">Artigos científicos</h3>
+              <p class="archive-desc">
+                Publicações nacionais e internacionais em redes neurais, visão computacional, inteligência artificial na educação e gestão agrícola.
+              </p>
+            </div>
+            <span class="archive-action">
+              Ver artigos
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </span>
           </a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- DIREITA -->
-    <div class="flex flex-col items-center lg:items-end gap-3">
+  </main>
 
-      <!-- STACKS -->
-      <div class="flex flex-wrap justify-center lg:justify-end gap-3 text-xl md:text-2xl">
-        <i class="devicon-python-plain colored"></i>
-        <i class="devicon-typescript-plain colored"></i>
-        <i class="devicon-nextjs-plain colored text-white"></i>
-        <i class="devicon-microsoftsqlserver-plain colored"></i>
-        <i class="devicon-postgresql-plain colored"></i>
-        <i class="devicon-mysql-plain colored"></i>
-        <i class="devicon-javascript-plain colored"></i>
-        <i class="devicon-tailwindcss-plain colored"></i>
-        <i class="devicon-git-plain colored"></i>
-        <i class="devicon-github-original colored"></i>
+  <!-- CONTATO E RODAPÉ CRIATIVO -->
+  <footer id="contato" class="site-footer">
+    <div class="container">
+      <div class="footer-top" data-reveal>
+        <div>
+          <h2 class="section-heading">Vamos conversar sobre seu próximo projeto</h2>
+          <p class="footer-lead">
+            Disponível para projetos em Engenharia de Software, arquitetura de dados, automação com IA e parcerias acadêmicas a partir de Ponta Grossa, PR.
+          </p>
+
+          <div class="footer-cta-row">
+            <a href="mailto:wesleninst@gmail.com" class="btn-primary btn-primary--light">
+              Enviar e-mail
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+                <polyline points="12 5 19 12 12 19"></polyline>
+              </svg>
+            </a>
+
+            <button
+              type="button"
+              class="copy-email-btn"
+              data-copy-email="wesleninst@gmail.com"
+            >
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+              </svg>
+              <span data-copy-label aria-live="polite">Copiar e-mail</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="footer-links-grid">
+          <div>
+            <h3 class="footer-col-title">Perfis e documentos</h3>
+            <ul class="footer-list">
+              <li>
+                <a href="https://www.linkedin.com/in/weslen-rian-pedro-da-silva-467098226" target="_blank" rel="noopener noreferrer" class="footer-link">
+                  LinkedIn
+                </a>
+              </li>
+              <li>
+                <a href="https://lattes.cnpq.br/8011084424490748" target="_blank" rel="noopener noreferrer" class="footer-link">
+                  Currículo Lattes
+                </a>
+              </li>
+              <li>
+                <a href="assets/Weslen.curriculo.pdf" target="_blank" rel="noopener noreferrer" class="footer-link">
+                  Currículo em PDF
+                </a>
+              </li>
+              <li>
+                <a href="mailto:wesleninst@gmail.com" class="footer-link">
+                  wesleninst@gmail.com
+                </a>
+              </li>
+            </ul>
+          </div>
+
+          <div>
+            <h3 class="footer-col-title">Acervo</h3>
+            <ul class="footer-list">
+              <li><a href="diplomas.html" class="footer-link">Diplomas</a></li>
+              <li><a href="certificados.html" class="footer-link">Certificados</a></li>
+              <li><a href="artigos.html" class="footer-link">Artigos científicos</a></li>
+            </ul>
+          </div>
+        </div>
       </div>
 
-      <!-- TEXTO DIGITANDO -->
-      <span id="typing-text"
-        class="text-xs sm:text-sm text-gray-300 h-4 text-center lg:text-right">
-      </span>
+      <div class="footer-bottom">
+        <span>Weslen Rian Pedro da Silva</span>
+        <span class="footer-clock">Ponta Grossa, PR · <time data-live-clock class="tabular-nums">--:--</time></span>
+        <button type="button" class="back-to-top-btn" data-scroll-top>
+          Voltar ao topo
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="12" y1="19" x2="12" y2="5"></line>
+            <polyline points="5 12 12 5 19 12"></polyline>
+          </svg>
+        </button>
+      </div>
     </div>
 
-  </div>
-</header>
-
-<!-- SEÇÃO ACADÊMICA -->
-<section class="max-w-7xl mx-auto p-6">
-  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-
-    <!-- DIPLOMAS -->
-    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-primary">
-      <h3 class="font-bold text-lg mb-2 text-primary">Meus Diplomas</h3>
-      <p class="text-sm text-gray-600 mb-3">
-        Graduação, tecnólogo e formações acadêmicas.
-      </p>
-      <a href="diplomas.html" class="text-primary font-medium hover:underline">
-        Ver meus diplomas
-      </a>
+    <div class="footer-display-wrap" aria-hidden="true">
+      <span class="footer-display-wordmark">WESLEN RIAN</span>
     </div>
+  </footer>
 
-    <!-- CERTIFICADOS -->
-    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-secondary">
-      <h3 class="font-bold text-lg mb-2 text-secondary">Meus Certificados</h3>
-      <p class="text-sm text-gray-600 mb-3">
-        Cursos, eventos, palestras e especializações.
-      </p>
-      <a href="certificados.html" class="text-secondary font-medium hover:underline">
-        Ver meus certificados
-      </a>
-    </div>
-
-    <!-- ARTIGOS -->
-    <div class="bg-white rounded-lg shadow p-6 border-l-4 border-emerald-600">
-      <h3 class="font-bold text-lg mb-2 text-emerald-600">Meus Artigos Científicos</h3>
-      <p class="text-sm text-gray-600 mb-3">
-        Artigos publicados em congressos e revistas científicas.
-      </p>
-      <a href="artigos.html" class="text-emerald-600 font-medium hover:underline">
-        Ver meus artigos
-      </a>
-    </div>
-
-  </div>
-</section>
-
-<!-- ESPECIALIDADES TÉCNICAS & SOLUÇÕES -->
-<section class="max-w-7xl mx-auto p-6">
-  <h2 class="text-2xl font-bold mb-8 text-secondary flex items-center gap-2">
-    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-primary" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
-    </svg>
-    Expertise & Soluções Estratégicas
-  </h2>
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-    
-    <!-- IA Aplicada -->
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-      <div class="w-12 h-12 bg-blue-100 rounded-lg flex items-center justify-center mb-4 text-primary">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.989-2.386l-.548-.547z" />
+  <!-- MODAL DETALHES DO PROJETO -->
+  <div
+    id="modalDetalhes"
+    class="modal-backdrop"
+    role="dialog"
+    aria-modal="true"
+    aria-hidden="true"
+    aria-labelledby="modalDetalhesTitulo"
+  >
+    <div class="modal-dialog">
+      <button
+        type="button"
+        onclick="fecharDetalhes()"
+        class="modal-close"
+        aria-label="Fechar detalhes do projeto"
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <line x1="18" y1="6" x2="6" y2="18"></line>
+          <line x1="6" y1="6" x2="18" y2="18"></line>
         </svg>
-      </div>
-      <h3 class="font-bold text-lg mb-3 text-secondary">Inteligência Artificial Aplicada</h3>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex items-start gap-2">
-          <span class="text-primary mt-1">•</span>
-          Fluxos automatizados com IA Generativa (OpenAI API) e n8n para insights e relatórios.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-primary mt-1">•</span>
-          Pré-análise logística e identificação de padrões operacionais com IA.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-primary mt-1">•</span>
-          Pipelines inteligentes para enriquecimento de dados e análise preditiva.
-        </li>
-      </ul>
-    </div>
+      </button>
 
-    <!-- Engenharia de Dados -->
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-      <div class="w-12 h-12 bg-indigo-100 rounded-lg flex items-center justify-center mb-4 text-indigo-600">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4" />
-        </svg>
-      </div>
-      <h3 class="font-bold text-lg mb-3 text-secondary">Engenharia de Dados & Automação</h3>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex items-start gap-2">
-          <span class="text-indigo-600 mt-1">•</span>
-          Desenvolvimento de pipelines ETL/ELT para dados logísticos e telemetria.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-indigo-600 mt-1">•</span>
-          Automação de processos com Power Automate, n8n e scripts Python.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-indigo-600 mt-1">•</span>
-          Integração de múltiplas fontes (PostgreSQL, SQL Server, APIs) para centralização analítica.
-        </li>
-      </ul>
-    </div>
-
-    <!-- BI & Analytics -->
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-      <div class="w-12 h-12 bg-emerald-100 rounded-lg flex items-center justify-center mb-4 text-emerald-600">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-        </svg>
-      </div>
-      <h3 class="font-bold text-lg mb-3 text-secondary">Business Intelligence & Analytics</h3>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex items-start gap-2">
-          <span class="text-emerald-600 mt-1">•</span>
-          Dashboards executivos em tempo real para KPIs logísticos e performance.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-emerald-600 mt-1">•</span>
-          Consultas SQL avançadas e modelagem analítica para grandes volumes de dados.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-emerald-600 mt-1">•</span>
-          Soluções orientadas a dados para suporte estratégico e melhoria contínua.
-        </li>
-      </ul>
-    </div>
-
-    <!-- Arquitetura Full Stack -->
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-      <div class="w-12 h-12 bg-slate-100 rounded-lg flex items-center justify-center mb-4 text-slate-800">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
-        </svg>
-      </div>
-      <h3 class="font-bold text-lg mb-3 text-secondary">Arquitetura & Sistemas Inteligentes</h3>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex items-start gap-2">
-          <span class="text-slate-800 mt-1">•</span>
-          Sistemas full stack escaláveis com Next.js, TypeScript e Prisma ORM.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-slate-800 mt-1">•</span>
-          Soluções focadas em rastreabilidade, geolocalização e auditoria operacional.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-slate-800 mt-1">•</span>
-          Arquiteturas modernas com foco em performance e integração sistêmica.
-        </li>
-      </ul>
-    </div>
-
-    <!-- Pesquisa & Inovação -->
-    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition md:col-span-2 lg:col-span-1">
-      <div class="w-12 h-12 bg-purple-100 rounded-lg flex items-center justify-center mb-4 text-purple-600">
-        <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18 18.246 18.477 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-        </svg>
-      </div>
-      <h3 class="font-bold text-lg mb-3 text-secondary">Pesquisa, Inovação & IA</h3>
-      <ul class="text-sm text-gray-600 space-y-2">
-        <li class="flex items-start gap-2">
-          <span class="text-purple-600 mt-1">•</span>
-          Pesquisas voltadas à aplicação de Redes Neurais e Análise Preditiva.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-purple-600 mt-1">•</span>
-          Autor de artigos científicos nacionais e internacionais em IA e Engenharia.
-        </li>
-        <li class="flex items-start gap-2">
-          <span class="text-purple-600 mt-1">•</span>
-          Participação em iniciativas de inovação integrando dados e automação.
-        </li>
-      </ul>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJETOS ESTRATÉGICOS -->
-<main class="max-w-7xl mx-auto p-6">
-  <h2 class="text-2xl font-bold mb-6 text-secondary">
-    Projetos Estratégicos & Relevantes
-  </h2>
-
-  <section
-    id="lista-projetos"
-    class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-  </section>
-</main>
-
-<!-- MODAL DETALHES DO PROJETO -->
-<div
-  id="modalDetalhes"
-  class="fixed inset-0 bg-black bg-opacity-70 hidden items-center justify-center z-50 p-4"
->
-  <div class="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto relative p-6 md:p-8">
-    <button
-      onclick="fecharDetalhes()"
-      class="absolute top-4 right-4 text-gray-600 hover:text-black text-2xl font-bold"
-    >
-      ✕
-    </button>
-
-    <div id="conteudoDetalhes">
-      <!-- Preenchido via JS -->
+      <div id="conteudoDetalhes"></div>
     </div>
   </div>
-</div>
 
-<script src="js/modal.js"></script>
-<script src="js/projetos.js"></script>
-<script src="js/render.js"></script>
-
-<!-- TEXTO DIGITANDO -->
-<script>
-const texts = [
-  "Engenharia de Dados & Inteligência Operacional",
-  "Desenvolvedor de Soluções com IA",
-  "Arquitetura Full Stack & BI",
-  "Transformando dados em decisão estratégica"
-];
-
-let index = 0, charIndex = 0, deleting = false;
-const element = document.getElementById("typing-text");
-
-function typeEffect() {
-  const current = texts[index];
-  if (!deleting) {
-    element.textContent = current.slice(0, charIndex++);
-    if (charIndex > current.length) setTimeout(() => deleting = true, 1200);
-  } else {
-    element.textContent = current.slice(0, charIndex--);
-    if (charIndex === 0) {
-      deleting = false;
-      index = (index + 1) % texts.length;
-    }
-  }
-  setTimeout(typeEffect, deleting ? 40 : 80);
-}
-typeEffect();
-</script>
+  <script src="js/modal.js"></script>
+  <script src="js/projetos.js"></script>
+  <script src="js/render.js"></script>
 
 </body>
 </html>
