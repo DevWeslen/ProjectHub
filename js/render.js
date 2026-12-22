@@ -12,6 +12,10 @@
 
   // Map project IDs to filter categories without mutating js/projetos.js
   const categoryById = {
+    "bipagem-manifesto-minuta": "fullstack",
+    "sistema-obras-ia": "fullstack",
+    "n8n-chatbot-atendimento": "ia-dados",
+    "tcc-visao-computacional-epi": "ia-dados",
     "ia-logistica-wa": "ia-dados",
     "bi-agro-suinos": "bi-cloud",
     "data-arch-high": "bi-cloud",
@@ -51,6 +55,151 @@
     let schematic = "";
 
     switch (id) {
+      case "bipagem-manifesto-minuta":
+        // Barcode & manifest scan grid: planned vs scanned tracking matrix
+        schematic = `
+          <g stroke="#FAFAFA" stroke-opacity="0.24" stroke-width="1.2" fill="#18181D">
+            <rect x="92" y="98" width="176" height="204" rx="6"/>
+          </g>
+          <g stroke="#FAFAFA" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round">
+            <line x1="118" y1="126" x2="118" y2="236"/>
+            <line x1="132" y1="126" x2="132" y2="236" stroke-width="4" stroke-opacity="0.22"/>
+            <line x1="148" y1="126" x2="148" y2="236"/>
+            <line x1="164" y1="126" x2="164" y2="236" stroke-width="3.5" stroke-opacity="0.26"/>
+            <line x1="180" y1="126" x2="180" y2="236"/>
+            <line x1="196" y1="126" x2="196" y2="236" stroke-width="4" stroke-opacity="0.2"/>
+            <line x1="212" y1="126" x2="212" y2="236"/>
+            <line x1="226" y1="126" x2="226" y2="236" stroke-width="3" stroke-opacity="0.26"/>
+            <line x1="242" y1="126" x2="242" y2="236"/>
+          </g>
+          <line x1="104" y1="181" x2="256" y2="181" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+          <line x1="118" y1="262" x2="204" y2="262" stroke="#FAFAFA" stroke-opacity="0.28" stroke-width="1.4" stroke-linecap="round"/>
+          <line x1="118" y1="278" x2="176" y2="278" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.4" stroke-linecap="round"/>
+
+          <g stroke="#34D399" stroke-opacity="0.65" stroke-width="1.4">
+            <path d="M268 142 H332"/>
+            <path d="M268 200 H332"/>
+            <path d="M268 258 H332" stroke="#FAFAFA" stroke-opacity="0.22"/>
+          </g>
+
+          <g fill="#18181D" stroke-width="1.3">
+            <rect x="332" y="116" width="216" height="52" rx="6" stroke="#34D399" stroke-opacity="0.75"/>
+            <rect x="332" y="174" width="216" height="52" rx="6" stroke="#34D399" stroke-opacity="0.55"/>
+            <rect x="332" y="232" width="216" height="52" rx="6" stroke="#FAFAFA" stroke-opacity="0.22"/>
+          </g>
+          <path d="M356 142 L363 149 L376 135" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M356 200 L363 207 L376 193" stroke="#34D399" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="366" cy="258" r="7" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="1.2"/>
+
+          <g fill="#FAFAFA" fill-opacity="0.18">
+            <rect x="394" y="136" width="128" height="12" rx="3" fill="#34D399" fill-opacity="0.38"/>
+            <rect x="394" y="194" width="104" height="12" rx="3"/>
+            <rect x="394" y="252" width="118" height="12" rx="3"/>
+          </g>
+        `;
+        break;
+
+      case "sistema-obras-ia":
+        // Modular architectural floor plan & AI scope estimation grid
+        schematic = `
+          <g stroke="#FAFAFA" stroke-opacity="0.12" stroke-width="1">
+            <line x1="92" y1="88" x2="548" y2="88" stroke-dasharray="3 6"/>
+            <line x1="92" y1="312" x2="548" y2="312" stroke-dasharray="3 6"/>
+            <line x1="112" y1="68" x2="112" y2="332" stroke-dasharray="3 6"/>
+            <line x1="528" y1="68" x2="528" y2="332" stroke-dasharray="3 6"/>
+          </g>
+          <g fill="#18181D" stroke="#FAFAFA" stroke-opacity="0.28" stroke-width="1.3">
+            <rect x="128" y="106" width="232" height="188" rx="4"/>
+            <line x1="244" y1="106" x2="244" y2="218"/>
+            <line x1="128" y1="218" x2="360" y2="218"/>
+            <line x1="302" y1="218" x2="302" y2="294"/>
+          </g>
+          <rect x="128" y="106" width="116" height="112" fill="#34D399" fill-opacity="0.09" stroke="#34D399" stroke-width="1.6"/>
+          <path d="M244 166 A28 28 0 0 1 272 194" stroke="#34D399" stroke-opacity="0.7" stroke-width="1.2" fill="none"/>
+          <path d="M186 218 A28 28 0 0 1 214 246" stroke="#FAFAFA" stroke-opacity="0.35" stroke-width="1.1" fill="none"/>
+
+          <g stroke="#34D399" stroke-width="1.2" stroke-opacity="0.55">
+            <line x1="128" y1="322" x2="360" y2="322"/>
+            <line x1="128" y1="316" x2="128" y2="328"/>
+            <line x1="360" y1="316" x2="360" y2="328"/>
+          </g>
+
+          <g stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="1.2" fill="#18181D">
+            <rect x="404" y="106" width="108" height="44" rx="5"/>
+            <rect x="404" y="168" width="108" height="44" rx="5" stroke="#34D399" stroke-opacity="0.75"/>
+            <rect x="404" y="230" width="108" height="64" rx="5"/>
+          </g>
+          <line x1="360" y1="128" x2="404" y2="128" stroke="#FAFAFA" stroke-opacity="0.25" stroke-width="1.2" stroke-dasharray="3 4"/>
+          <line x1="360" y1="190" x2="404" y2="190" stroke="#34D399" stroke-width="1.5"/>
+          <line x1="422" y1="128" x2="490" y2="128" stroke="#FAFAFA" stroke-opacity="0.3" stroke-width="2" stroke-linecap="round"/>
+          <line x1="422" y1="190" x2="478" y2="190" stroke="#34D399" stroke-width="2.2" stroke-linecap="round"/>
+          <rect x="422" y="248" width="72" height="8" rx="3" fill="#FAFAFA" fill-opacity="0.16"/>
+          <rect x="422" y="266" width="54" height="8" rx="3" fill="#34D399" fill-opacity="0.5"/>
+        `;
+        break;
+
+      case "n8n-chatbot-atendimento":
+        // Automated conversational workflow graph (trigger -> router -> parallel AI replies)
+        schematic = `
+          <g stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="1.2">
+            <path d="M168 200 H232"/>
+            <path d="M292 200 C338 200, 344 126, 396 126"/>
+            <path d="M292 200 H396"/>
+            <path d="M292 200 C338 200, 344 274, 396 274"/>
+          </g>
+          <g stroke="#34D399" stroke-width="1.6">
+            <path d="M168 200 H232"/>
+            <path d="M292 200 C338 200, 344 126, 396 126" stroke-opacity="0.9"/>
+            <path d="M292 200 H396" stroke-opacity="0.55"/>
+          </g>
+
+          <rect x="86" y="164" width="82" height="72" rx="10" fill="#18181D" stroke="#34D399" stroke-width="1.6"/>
+          <path d="M108 192 H146 M108 206 H134" stroke="#34D399" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="152" cy="206" r="3" fill="#34D399"/>
+
+          <polygon points="262,164 298,200 262,236 226,200" fill="#18181D" stroke="#34D399" stroke-width="1.5"/>
+          <circle cx="262" cy="200" r="6" fill="#34D399"/>
+
+          <g fill="#18181D">
+            <rect x="396" y="96" width="152" height="60" rx="8" stroke="#34D399" stroke-width="1.5"/>
+            <rect x="396" y="170" width="152" height="60" rx="8" stroke="#FAFAFA" stroke-opacity="0.28" stroke-width="1.2"/>
+            <rect x="396" y="244" width="152" height="60" rx="8" stroke="#FAFAFA" stroke-opacity="0.2" stroke-width="1.2"/>
+          </g>
+          <path d="M418 118 H514 M418 134 H486" stroke="#34D399" stroke-opacity="0.8" stroke-width="2" stroke-linecap="round"/>
+          <path d="M418 192 H520 M418 208 H478" stroke="#FAFAFA" stroke-opacity="0.32" stroke-width="2" stroke-linecap="round"/>
+          <path d="M418 266 H502 M418 282 H462" stroke="#FAFAFA" stroke-opacity="0.24" stroke-width="2" stroke-linecap="round"/>
+        `;
+        break;
+
+      case "tcc-visao-computacional-epi":
+        // Computer vision detection viewport: corner reticles, bounding frame & scan line
+        schematic = `
+          <g stroke="#FAFAFA" stroke-opacity="0.22" stroke-width="1.2">
+            <rect x="128" y="78" width="384" height="244" rx="8" fill="#16161B"/>
+            <line x1="128" y1="200" x2="512" y2="200" stroke-dasharray="4 7" stroke-opacity="0.14"/>
+            <line x1="320" y1="78" x2="320" y2="322" stroke-dasharray="4 7" stroke-opacity="0.14"/>
+          </g>
+
+          <circle cx="320" cy="170" r="34" stroke="#FAFAFA" stroke-opacity="0.34" stroke-width="1.4" fill="#1C1C23"/>
+          <path d="M262 288 C262 240, 286 218, 320 218 C354 218, 378 240, 378 288" stroke="#FAFAFA" stroke-opacity="0.3" stroke-width="1.4" fill="#1C1C23"/>
+          <path d="M284 162 A36 28 0 0 1 356 162 Z" fill="#34D399" fill-opacity="0.2" stroke="#34D399" stroke-width="1.6"/>
+
+          <g stroke="#34D399" stroke-width="2.2" stroke-linecap="round">
+            <path d="M242 126 V108 H260"/>
+            <path d="M398 126 V108 H380"/>
+            <path d="M242 276 V294 H260"/>
+            <path d="M398 276 V294 H380"/>
+          </g>
+          <rect x="242" y="108" width="156" height="186" stroke="#34D399" stroke-opacity="0.28" stroke-width="1" stroke-dasharray="5 5"/>
+
+          <g stroke="#34D399" stroke-width="1.5" stroke-linecap="round">
+            <line x1="422" y1="146" x2="478" y2="146"/>
+            <line x1="422" y1="164" x2="462" y2="164" stroke-opacity="0.55"/>
+          </g>
+          <circle cx="486" cy="146" r="4" fill="#34D399"/>
+        `;
+        break;
+
       case "ia-logistica-wa":
         // AI orchestration pipeline: data ingestion nodes -> neural hex core -> executive delivery arcs
         schematic = `
