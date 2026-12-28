@@ -75,28 +75,33 @@ function abrirDetalhes(projetoId) {
   const projeto = projetos.find(p => p.id === projetoId || p.nome === projetoId);
   if (!projeto) return;
 
+  const isEn = window.PortfolioI18n && window.PortfolioI18n.getLang() === "en";
+  const tr = (key, fallback) => (window.PortfolioI18n ? window.PortfolioI18n.t(key) : fallback);
+  const nome = (isEn && projeto.nomeEn) ? projeto.nomeEn : projeto.nome;
+  const descricao = (isEn && projeto.descricaoCompletaEn) ? projeto.descricaoCompletaEn : (projeto.descricaoCompleta || projeto.descricao);
+  const atuacao = (isEn && projeto.atuacaoEn) ? projeto.atuacaoEn : projeto.atuacao;
   const tecnologiasLinha = projeto.tecnologias.join(" · ");
 
   conteudo.innerHTML = `
-    <h2 id="modalDetalhesTitulo" class="modal-title">${projeto.nome}</h2>
+    <h2 id="modalDetalhesTitulo" class="modal-title">${nome}</h2>
 
     <div class="modal-section">
-      <h3 class="modal-section-heading">Visão geral</h3>
-      <p>${projeto.descricaoCompleta || projeto.descricao}</p>
+      <h3 class="modal-section-heading">${tr("modal.overview", "Visão geral")}</h3>
+      <p>${descricao}</p>
     </div>
 
     <div class="modal-section">
-      <h3 class="modal-section-heading">Minha atuação</h3>
-      <p>${projeto.atuacao}</p>
+      <h3 class="modal-section-heading">${tr("modal.role", "Minha atuação")}</h3>
+      <p>${atuacao}</p>
     </div>
 
     <div class="modal-section">
-      <h3 class="modal-section-heading">Tecnologias utilizadas</h3>
+      <h3 class="modal-section-heading">${tr("modal.tech", "Tecnologias utilizadas")}</h3>
       <p>${tecnologiasLinha}</p>
     </div>
 
     <div class="modal-note">
-      <strong>Nota de confidencialidade:</strong> O código-fonte deste sistema é de propriedade corporativa e não pode ser compartilhado publicamente. O diagrama apresentado ilustra a arquitetura funcional do projeto.
+      ${tr("modal.confidentiality", "<strong>Nota de confidencialidade:</strong> O código-fonte deste sistema é de propriedade corporativa e não pode ser compartilhado publicamente. O diagrama apresentado ilustra a arquitetura funcional do projeto.")}
     </div>
   `;
 
@@ -328,7 +333,8 @@ document.addEventListener("keydown", (event) => {
       let resetTimer = null;
       const email = btn.getAttribute("data-copy-email") || "wesleninst@gmail.com";
       const labelEl = btn.querySelector("[data-copy-label]");
-      const originalLabel = labelEl ? labelEl.textContent : "Copiar e-mail";
+      const getCopyLabel = (key, fallback) =>
+        window.PortfolioI18n ? window.PortfolioI18n.t(key) : fallback;
 
       btn.addEventListener("click", async () => {
         let copied = false;
@@ -360,11 +366,11 @@ document.addEventListener("keydown", (event) => {
 
         if (copied && labelEl) {
           btn.classList.add("is-copied");
-          labelEl.textContent = "E-mail copiado!";
+          labelEl.textContent = getCopyLabel("footer.emailCopied", "E-mail copiado!");
           if (resetTimer) window.clearTimeout(resetTimer);
           resetTimer = window.setTimeout(() => {
             btn.classList.remove("is-copied");
-            labelEl.textContent = originalLabel;
+            labelEl.textContent = getCopyLabel("footer.copyEmail", "Copiar e-mail");
           }, 2600);
         }
       });

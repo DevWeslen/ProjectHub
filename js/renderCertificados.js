@@ -57,8 +57,14 @@
   }
 
   const staggerValues = ["", "stagger-1", "stagger-2"];
+  let filtroAtual = "todos";
+
+  function tr(key, fallback) {
+    return window.PortfolioI18n ? window.PortfolioI18n.t(key) : fallback;
+  }
 
   function renderizar(filtro, shouldObserve) {
+    filtroAtual = filtro;
     const filtrados =
       filtro === "todos"
         ? certificados
@@ -81,7 +87,7 @@
 
       const meta = document.createElement("p");
       meta.className = "archive-meta";
-      meta.textContent = `${cert.detalhes} · Curso validado`;
+      meta.textContent = `${cert.detalhes} · ${tr("certs.verifiedCourse", "Curso validado")}`;
 
       content.appendChild(title);
       content.appendChild(meta);
@@ -89,7 +95,9 @@
       const action = document.createElement("button");
       action.type = "button";
       action.className = "archive-action";
-      action.textContent = "Visualizar certificado";
+      const labelSpan = document.createElement("span");
+      labelSpan.textContent = tr("certs.view", "Visualizar certificado");
+      action.appendChild(labelSpan);
       action.appendChild(criarIconeSeta());
       action.addEventListener("click", () => {
         if (typeof abrirCertificado === "function") {
@@ -106,8 +114,10 @@
 
     if (counter) {
       const total = filtrados.length;
-      counter.textContent =
-        total === 1 ? "1 certificado" : `${total} certificados`;
+      const word = total === 1
+        ? tr("certs.singular", "certificado")
+        : tr("certs.plural", "certificados");
+      counter.textContent = `${total} ${word}`;
     }
 
     if (shouldObserve && typeof window.observeReveals === "function") {
@@ -146,6 +156,10 @@
         ativarAba(nextTab);
       }
     });
+  });
+
+  window.addEventListener("portfolio:langchange", () => {
+    renderizar(filtroAtual, true);
   });
 
   renderizar("todos", document.readyState !== "loading");
